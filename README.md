@@ -2,17 +2,20 @@
 
 VietAI is a multilingual Vietnamese learning assistant built with Python, Gradio and Gemini.
 
-## Deploy on Render
+## Deploy on Render (Free)
 
-This repository contains the app source in `VietAI_deploy_source.zip` and a Render Blueprint in `render.yaml`.
+1. In Render, choose **New → Blueprint**.
+2. Connect this public GitHub repository: `duyvinh21/VietAI`.
+3. Render reads the root `render.yaml` and builds the service.
+4. In the service's **Environment** settings, set `GEMINI_API_KEY` to your Gemini API key. Never commit API keys or a local `.env` file to GitHub.
+5. Deploy. Render assigns a public HTTPS address ending in `.onrender.com`.
 
-1. In Render, choose **New → Blueprint** and connect this GitHub repository.
-2. Render reads `render.yaml` and prepares the free web service.
-3. Add `GEMINI_API_KEY` in the service Environment settings. Do not commit API keys to GitHub.
-4. Deploy. Render will assign a public HTTPS `onrender.com` URL.
+The build script verifies and extracts `VietAI_deploy_source.zip`, then installs the Python requirements. It also preserves the browser session when the chat window is cleared.
 
-The app stores translation history separately by browser session on the running instance. Render Free has ephemeral storage and may spin down after inactivity, so history and generated audio are not guaranteed to survive restarts or redeploys.
+## Important notes
 
-## Source archive
-
-`VietAI_deploy_source.zip` contains the application source. Render extracts it during the build step.
+- The GitHub repository and the website are public. The Gemini API key must remain in Render's environment variables.
+- Public visitors can send requests through the website using your Gemini API quota. Set usage limits/budget alerts in your Google AI account before sharing the site widely.
+- Translation history is separated by browser session, but is stored on the app instance's local filesystem.
+- Render Free can spin down when idle and its filesystem is ephemeral. Session history and generated audio are not guaranteed to survive restarts or redeploys.
+- This is a public beta. Do not enter sensitive personal or medical information into the app.
