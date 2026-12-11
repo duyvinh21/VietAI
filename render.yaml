@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vietai
+    runtime: python
+    plan: free
+    buildCommand: python prepare_source.py && pip install -r VietAI_Chatbot/requirements.txt
+    startCommand: python VietAI_Chatbot/app.py
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
